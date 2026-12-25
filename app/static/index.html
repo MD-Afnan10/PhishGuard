@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PhishGuard — Explainable Multilingual Phishing &amp; Scam SMS Detector</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --safe: #10b981;
+      --safe-bg: rgba(16, 185, 129, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Nirmala UI", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .shield {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: #0b1120;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25);
+    }
+    h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 2px 0 0; font-size: 0.86rem; color: var(--muted); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .pill.ok { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: #0284c7;
+      color: #fff;
+      border-color: #38bdf8;
+    }
+    .card {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    label.field-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #cbd5e1;
+    }
+    textarea {
+      width: 100%;
+      min-height: 118px;
+      resize: vertical;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+    }
+    textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16); }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 12px 0 16px;
+      align-items: center;
+    }
+    .presets span { font-size: 0.78rem; color: var(--muted); margin-right: 4px; }
+    .chip {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .chip:hover { background: #334155; }
+    .chip.scam { border-color: rgba(239, 68, 68, 0.45); }
+    .chip.legit { border-color: rgba(16, 185, 129, 0.45); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    select {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      min-width: 260px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    button.primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: var(--surface-2);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.55; cursor: wait; }
+
+    /* Verdict Banner */
+    .verdict {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+    .verdict.scam { background: var(--danger-bg); border-color: rgba(239, 68, 68, 0.5); }
+    .verdict.safe { background: var(--safe-bg); border-color: rgba(16, 185, 129, 0.5); }
+    .verdict-title { font-size: 1.25rem; font-weight: 800; }
+    .verdict.scam .verdict-title { color: #fca5a5; }
+    .verdict.safe .verdict-title { color: #6ee7b7; }
+    .meter-wrap { min-width: 220px; }
+    .meter-label { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 5px; color: #cbd5e1; }
+    .meter-bar { height: 10px; border-radius: 999px; background: rgba(15, 23, 42, 0.7); overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .meta-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .meta-box .k { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .meta-box .v { font-size: 0.94rem; font-weight: 600; margin-top: 2px; }
+
+    .safe-preview {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+      word-break: break-word;
+    }
+    mark.hl-high { background: rgba(239, 68, 68, 0.32); color: #fecaca; padding: 1px 4px; border-radius: 4px; }
+    mark.hl-med { background: rgba(245, 158, 11, 0.3); color: #fde68a; padding: 1px 4px; border-radius: 4px; }
+    mark.hl-safe { background: rgba(16, 185, 129, 0.28); color: #a7f3d0; padding: 1px 4px; border-radius: 4px; }
+
+    .cue-list { display: grid; gap: 10px; }
+    .cue-item {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--warn);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+    .cue-item.high { border-left-color: var(--danger); }
+    .cue-item.benign { border-left-color: var(--safe); }
+    .cue-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .cue-title { font-weight: 700; font-size: 0.92rem; }
+    .sev-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .sev-high { background: var(--danger-bg); color: #fca5a5; }
+    .sev-medium, .sev-low { background: var(--warn-bg); color: #fcd34d; }
+    .sev-benign { background: var(--safe-bg); color: #6ee7b7; }
+    .cue-expl { font-size: 0.86rem; color: #cbd5e1; margin: 0; }
+    .cue-terms { margin-top: 6px; font-size: 0.78rem; color: var(--muted); }
+    .cue-terms code { background: var(--surface-2); padding: 2px 6px; border-radius: 5px; color: #e2e8f0; margin-right: 5px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    .tag-scam { color: #fca5a5; font-weight: 700; }
+    .tag-safe { color: #6ee7b7; font-weight: 700; }
+
+    .fig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 16px;
+    }
+    .fig-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .fig-card img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .fig-caption { color: #1e293b; font-size: 0.82rem; font-weight: 600; margin-top: 8px; text-align: center; }
+
+    .disclaimer {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="shield">P</div>
+        <div>
+          <h1>PhishGuard</h1>
+          <p class="subtitle">Explainable Multilingual Phishing &amp; Scam SMS Detector &middot; CSE 4531 (Group G-03)</p>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="pill ok" id="deviceBadge">Checking device...</span>
+        <span class="pill">Bangla &middot; Banglish &middot; Code-Mixed &middot; English</span>
+        <span class="pill">100% Local &middot; No Links Opened</span>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('analyzer')">Message Analyzer</button>
+      <button class="tab-btn" onclick="switchTab('benchmarks')">RQ1–RQ4 Benchmarks &amp; Charts</button>
+    </div>
+
+    <!-- TAB 1: ANALYZER -->
+    <div id="tab-analyzer">
+      <div class="card">
+        <label class="field-label" for="msgInput">Paste an SMS or text message to analyze</label>
+        <textarea id="msgInput" placeholder="Paste any Bangla, Banglish, Code-Mixed, or English message here..."></textarea>
+
+        <div class="presets">
+          <span>Quick Demo Samples:</span>
+          <button class="chip scam" onclick="loadSample('bn_scam')">Bangla MFS Scam</button>
+          <button class="chip scam" onclick="loadSample('banglish_scam')">Banglish KYC Scam</button>
+          <button class="chip scam" onclick="loadSample('codemix_scam')">Code-Mixed Bank Scam</button>
+          <button class="chip scam" onclick="loadSample('en_para_scam')">English Paraphrased Scam</button>
+          <button class="chip legit" onclick="loadSample('bn_legit_hard')">Legitimate Bangla OTP Alert</button>
+          <button class="chip legit" onclick="loadSample('en_legit_hard')">Legitimate Delivery Notice</button>
+        </div>
+
+        <div class="controls">
+          <select id="modelSelect">
+            <option value="03_xlm_roberta">XLM-RoBERTa (Recommended Flagship)</option>
+            <option value="04_muril">MuRIL (Bangla / South Asian Transformer)</option>
+            <option value="02_tfidf_logreg">Word+Char TF-IDF + Logistic Regression</option>
+            <option value="01_rule_based">Rule-Based Heuristic Baseline</option>
+          </select>
+          <div class="btn-row">
+            <button class="primary" id="btnAnalyze" onclick="runAnalyze()">Analyze Message</button>
+            <button class="secondary" id="btnCompare" onclick="runCompare()">Compare All 4 Models</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="resultCard" class="card hidden">
+        <div id="verdictBox" class="verdict">
+          <div>
+            <div class="verdict-title" id="verdictLabel">—</div>
+            <div style="font-size:0.86rem; color:#e2e8f0; margin-top:3px;" id="verdictNarrative"></div>
+          </div>
+          <div class="meter-wrap">
+            <div class="meter-label">
+              <span>Scam Risk Score</span>
+              <strong id="riskPct">0%</strong>
+            </div>
+            <div class="meter-bar">
+              <div class="meter-fill" id="meterFill" style="width:0%"></div>
+            </div>
+            <div style="font-size:0.74rem; color:#94a3b8; margin-top:4px;" id="thresholdNote"></div>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-box"><div class="k">Active Model</div><div class="v" id="metaModel">—</div></div>
+          <div class="meta-box"><div class="k">Detected Script</div><div class="v" id="metaScript">—</div></div>
+          <div class="meta-box"><div class="k">Risk Level</div><div class="v" id="metaRisk">—</div></div>
+          <div class="meta-box"><div class="k">Inference Latency</div><div class="v" id="metaLatency">—</div></div>
+        </div>
+
+        <label class="field-label">Safe Defanged Message Preview (Highlighted Cues — Links Disabled)</label>
+        <div class="safe-preview" id="safePreview"></div>
+
+        <label class="field-label">Plain-Language Explanation &amp; Detected Cues</label>
+        <div class="cue-list" id="cueList"></div>
+      </div>
+
+      <div id="compareCard" class="card hidden">
+        <label class="field-label">Side-by-Side 4-Model Comparison on This Message</label>
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Verdict</th>
+              <th>Scam Risk</th>
+              <th>Threshold</th>
+              <th>Latency</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: BENCHMARKS -->
+    <div id="tab-benchmarks" class="hidden">
+      <div class="card">
+        <label class="field-label">Verified Report Figures (300 DPI)</label>
+        <div class="fig-grid">
+          <div class="fig-card">
+            <img src="/figures/fig1_rq1_to_rq4_f1_comparison.png" alt="RQ1-RQ4 F1 Comparison" />
+            <div class="fig-caption">Fig 1. Cross-Origin &amp; Generalization F1 Across RQ1–RQ4</div>
+          </div>
+          <div class="fig-card">
+            <img src="/figures/fig2_fpr_tradeoff_comparison.png" alt="FPR Tradeoff" />
+            <div class="fig-caption">Fig 2. False Positive Rate Across Hard-Negative &amp; Unseen Benign Slices</div>
+          </div>
+          <div class="fig-card">
+            <img src="/figures/fig3_per_language_f1_rq4.png" alt="Per-Language F1" />
+            <div class="fig-caption">Fig 3. Per-Language Breakdown (Bangla, Banglish, Code-Mixed, English)</div>
+          </div>
+          <div class="fig-card">
+            <img src="/figures/fig4_roc_curves_rq3_rq4.png" alt="ROC Curves" />
+            <div class="fig-caption">Fig 4. ROC Curves on Unseen Mendeley (RQ3) and AI-Paraphrased Scams (RQ4)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="field-label">Complete RQ1–RQ4 Metric Table</label>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Experiment</th>
+                <th>Test Set</th>
+                <th>N</th>
+                <th>F1</th>
+                <th>Recall</th>
+                <th>Precision</th>
+                <th>FPR</th>
+                <th>ROC-AUC</th>
+              </tr>
+            </thead>
+            <tbody id="benchBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Research Prototype &amp; Ethics Notice:</strong> PhishGuard runs 100% locally for security awareness and academic evaluation.
+      No credentials are stored, no pasted links are fetched or opened, and no external phishing infrastructure is contacted.
+      A <em>Legitimate</em> classification does not guarantee safety — always verify unexpected financial, OTP, or account notices via official channels.
+    </div>
+  </div>
+
+  <script>
+    const SAMPLES = {
+      bn_scam: "প্রিয় গ্রাহক, আপনার টাকা-পে অ্যাকাউন্টে অস্বাভাবিক লেনদেন শনাক্ত হয়েছে। স্থায়ীভাবে বন্ধ হওয়া এড়াতে আগামী ৩০ মিনিটের মধ্যে hxxps://tp-verify[.]invalid/k লিংকে গিয়ে কেওয়াইসি ও পিন হালনাগাদ করুন।",
+      banglish_scam: "Priyo TakaPay grahok, apnar account-e ekti ojana login cheshta dhora poreche. Account bondho howa thekate ekhoni verify korun: hxxps://takapay-alert[.]invalid/verify",
+      codemix_scam: "Alert! আপনার Padma Trust Bank card এ unusual activity detect হয়েছে। Account permanently suspend হওয়া এড়াতে এখনই OTP এবং card info confirm করুন: hxxps://ptb-secure[.]invalid/check",
+      en_para_scam: "Friendly reminder from our HR desk: your remote onboarding package is ready for dispatch. Please settle the small courier verification fee today or share your mobile wallet code at hxxps://skyline-hr[.]invalid/confirm to prevent cancellation.",
+      bn_legit_hard: "টাকা-পে ওটিপি: আপনার লগইন যাচাইকরণ কোড ৪৮২৯১৫। মেয়াদ ৩ মিনিট। কখনোই কারো সাথে আপনার পিন বা ওটিপি শেয়ার করবেন না। টাকা-পে কর্মী কখনোই পিন চায় না।",
+      en_legit_hard: "DeshExpress Update: Your parcel #DX49201 is out for delivery today between 2 PM and 5 PM. No payment is required on delivery. Track anytime inside the official DeshExpress app."
+    };
+
+    function loadSample(key) {
+      document.getElementById("msgInput").value = SAMPLES[key];
+    }
+
+    function switchTab(tab) {
+      document.getElementById("tab-analyzer").classList.toggle("hidden", tab !== "analyzer");
+      document.getElementById("tab-benchmarks").classList.toggle("hidden", tab !== "benchmarks");
+      document.querySelectorAll(".tab-btn").forEach((b, i) => {
+        b.classList.toggle("active", (i === 0 && tab === "analyzer") || (i === 1 && tab === "benchmarks"));
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function highlightText(safeText, cues, benignSignals) {
+      let html = escapeHtml(safeText);
+      const terms = [];
+      (cues || []).forEach(c => {
+        const cls = c.severity === "high" ? "hl-high" : "hl-med";
+        (c.matched_terms || []).forEach(t => terms.push({ term: t, cls }));
+      });
+      (benignSignals || []).forEach(b => {
+        (b.matched_terms || []).forEach(t => terms.push({ term: t, cls: "hl-safe" }));
+      });
+      // Sort longest first to avoid nested partial replacements
+      terms.sort((a, b) => b.term.length - a.term.length);
+      const used = new Set();
+      for (const item of terms) {
+        const key = item.term.toLowerCase();
+        if (!item.term || used.has(key)) continue;
+        used.add(key);
+        const esc = escapeHtml(item.term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        try {
+          html = html.replace(new RegExp(`(${esc})`, "gi"), `<mark class="${item.cls}">$1</mark>`);
+        } catch (e) {}
+      }
+      return html;
+    }
+
+    function renderResult(data) {
+      const card = document.getElementById("resultCard");
+      card.classList.remove("hidden");
+
+      const vBox = document.getElementById("verdictBox");
+      vBox.className = "verdict " + (data.is_scam ? "scam" : "safe");
+      document.getElementById("verdictLabel").textContent = data.is_scam ? "PHISHING / SCAM DETECTED" : "LIKELY LEGITIMATE";
+      document.getElementById("verdictNarrative").textContent = data.explanation_summary;
+
+      const pct = (data.scam_probability * 100).toFixed(1);
+      document.getElementById("riskPct").textContent = pct + "%";
+      const fill = document.getElementById("meterFill");
+      fill.style.width = Math.min(100, Math.max(2, data.scam_probability * 100)) + "%";
+      fill.style.background = data.is_scam ? "#ef4444" : (data.scam_probability > data.threshold * 0.65 ? "#f59e0b" : "#10b981");
+      document.getElementById("thresholdNote").textContent = `Decision threshold: ${(data.threshold * 100).toFixed(0)}% (tuned on validation with FPR guard)`;
+
+      document.getElementById("metaModel").textContent = data.model_name;
+      document.getElementById("metaScript").textContent = data.detected_script;
+      document.getElementById("metaRisk").textContent = data.risk_level;
+      document.getElementById("metaLatency").textContent = data.latency_ms + " ms";
+
+      document.getElementById("safePreview").innerHTML = highlightText(data.safe_text, data.cues, data.benign_signals);
+
+      const cueList = document.getElementById("cueList");
+      cueList.innerHTML = "";
+      if ((!data.cues || data.cues.length === 0) && (!data.benign_signals || data.benign_signals.length === 0)) {
+        cueList.innerHTML = `<div class="cue-item benign"><div class="cue-title">No explicit phishing keywords or suspicious link cues matched.</div><p class="cue-expl">Verdict is driven by overall multilingual semantic analysis.</p></div>`;
+      }
+      (data.cues || []).forEach(c => {
+        const termsHtml = (c.matched_terms || []).map(t => `<code>${escapeHtml(t)}</code>`).join("");
+        cueList.innerHTML += `
+          <div class="cue-item ${c.severity === 'high' ? 'high' : ''}">
+            <div class="cue-head">
+              <span class="cue-title">${escapeHtml(c.title)}</span>
+              <span class="sev-tag sev-${c.severity}">${c.severity} risk cue</span>
+            </div>
+            <p class="cue-expl">${escapeHtml(c.explanation)}</p>
+            ${termsHtml ? `<div class="cue-terms">Matched: ${termsHtml}</div>` : ""}
+          </div>`;
+      });
+      (data.benign_signals || []).forEach(b => {
+        const termsHtml = (b.matched_terms || []).map(t => `<code>${escapeHtml(t)}</code>`).join("");
+        cueList.innerHTML += `
+          <div class="cue-item benign">
+            <div class="cue-head">
+              <span class="cue-title">${escapeHtml(b.title)}</span>
+              <span class="sev-tag sev-benign">protective signal</span>
+            </div>
+            <p class="cue-expl">${escapeHtml(b.explanation)}</p>
+            ${termsHtml ? `<div class="cue-terms">Matched: ${termsHtml}</div>` : ""}
+          </div>`;
+      });
+    }
+
+    async function runAnalyze() {
+      const msg = document.getElementById("msgInput").value.trim();
+      if (!msg) return;
+      const model_key = document.getElementById("modelSelect").value;
+      const btn = document.getElementById("btnAnalyze");
+      btn.disabled = true;
+      btn.textContent = "Analyzing...";
+      try {
+        const res = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: msg, model_key })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Analysis failed");
+        renderResult(data);
+        document.getElementById("compareCard").classList.add("hidden");
+      } catch (e) {
+        alert("Error: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Analyze Message";
+      }
+    }
+
+    async function runCompare() {
+      const msg = document.getElementById("msgInput").value.trim();
+      if (!msg) return;
+      const btn = document.getElementById("btnCompare");
+      btn.disabled = true;
+      btn.textContent = "Comparing...";
+      try {
+        const res = await fetch("/api/compare", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: msg })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Comparison failed");
+        renderResult(data.primary);
+        const body = document.getElementById("compareBody");
+        body.innerHTML = data.comparisons.map(c => `
+          <tr>
+            <td><strong>${escapeHtml(c.model_name)}</strong></td>
+            <td class="${c.is_scam ? 'tag-scam' : 'tag-safe'}">${escapeHtml(c.label)}</td>
+            <td>${(c.scam_probability * 100).toFixed(1)}%</td>
+            <td>${(c.threshold * 100).toFixed(0)}%</td>
+            <td>${c.latency_ms} ms</td>
+          </tr>
+        `).join("");
+        document.getElementById("compareCard").classList.remove("hidden");
+      } catch (e) {
+        alert("Error: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Compare All 4 Models";
+      }
+    }
+
+    async function init() {
+      try {
+        const h = await (await fetch("/api/health")).json();
+        document.getElementById("deviceBadge").textContent = "Local Engine: " + h.device.toUpperCase();
+      } catch (e) {
+        document.getElementById("deviceBadge").textContent = "Engine Offline";
+      }
+      try {
+        const b = await (await fetch("/api/benchmarks")).json();
+        const fmt = v => (v === null || v === undefined) ? "—" : (typeof v === "number" ? v.toFixed(4) : v);
+        document.getElementById("benchBody").innerHTML = (b.rows || []).map(r => `
+          <tr>
+            <td><code>${escapeHtml(r.model)}</code></td>
+            <td>${escapeHtml(r.experiment)}</td>
+            <td>${escapeHtml(r.test_set)}</td>
+            <td>${r.n}</td>
+            <td><strong>${fmt(r.f1)}</strong></td>
+            <td>${fmt(r.recall)}</td>
+            <td>${fmt(r.precision)}</td>
+            <td>${r.fpr !== null && r.fpr !== undefined ? (r.fpr * 100).toFixed(2) + "%" : "—"}</td>
+            <td>${fmt(r.roc_auc)}</td>
+          </tr>
+        `).join("");
+      } catch (e) {}
+    }
+
+    init();
+  </script>
+</body>
+</html>
