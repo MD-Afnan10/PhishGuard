@@ -10,6 +10,7 @@ PhishGuard/
 │   ├── server.py                        # FastAPI local web prototype (100% offline, no links opened)
 │   └── static/index.html                # Paste-and-analyze UI + 4-model comparator + Benchmarks & Charts tab
 ├── docs/
+│   ├── PhishGuard_Project_Report.pdf    # Complete 11-page CSE 4531 final project report
 │   ├── G-03.pdf                         # Project proposal (PDF)
 │   └── PhishGuard_Project_Proposal.docx # Project proposal (DOCX)
 ├── Dataset/
