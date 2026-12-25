@@ -1,0 +1,30 @@
+# Python caches & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large pretrained weights & trained binary artifacts (>100 MB exceeds GitHub limit)
+models/_pretrained_cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.joblib
+models/*/artifacts/*/tokenizer.json
+models/*/artifacts/*/sentencepiece.bpe.model
+models/*/artifacts/*/vocab.txt
+
+# Redundant archives & duplicate processed CSVs (parquet splits are tracked and CSVs regenerate via build_processed_datasets.py)
+Dataset/raw/**/*.zip
+Dataset/processed/*.csv
+Dataset/synthetic/_staging/
