@@ -1,0 +1,13 @@
+model,experiment,test_set,n,threshold,accuracy,precision,recall,f1,fpr,roc_auc
+02_tfidf_logreg,RQ1_human_to_ai,ai_gen_test_unseen_scenarios,400,0.68,0.8625,0.7954,0.9904,0.8822,0.276,0.9676
+02_tfidf_logreg,RQ1_human_to_ai,ai_gen_all_1200,1200,0.68,0.83,0.7893,0.9183,0.8489,0.2656,0.9275
+02_tfidf_logreg,RQ1_human_to_ai,human_test_in_domain,3017,0.68,0.9818,0.9704,0.9734,0.9719,0.0142,0.9985
+02_tfidf_logreg,RQ2_ai_to_human,human_test,3017,0.49,0.8764,0.7776,0.8659,0.8194,0.1186,0.9169
+02_tfidf_logreg,RQ2_ai_to_human,ai_gen_test_unseen_scenarios,400,0.49,0.99,0.9811,1.0,0.9905,0.0208,0.9998
+02_tfidf_logreg,RQ3_mixed_to_unseen,mendeley_unseen_all,5310,0.69,0.9646,0.9587,0.6331,0.7626,0.0027,0.9846
+02_tfidf_logreg,RQ3_mixed_to_unseen,exais_unseen_fpr,2382,0.69,,,,,0.0575,
+02_tfidf_logreg,RQ3_mixed_to_unseen,ai_gen_test_unseen_scenarios,400,0.69,0.985,0.981,0.9904,0.9856,0.0208,0.9969
+02_tfidf_logreg,RQ4_mixed_to_paraphrased,ai_paraphrased_test,400,0.77,0.915,0.9112,0.9286,0.9198,0.1,0.9762
+02_tfidf_logreg,RQ4_mixed_to_paraphrased,rq4_original_human_paired,400,0.77,0.95,0.9948,0.9095,0.9502,0.0053,0.9967
+02_tfidf_logreg,RQ4_mixed_to_paraphrased,human_test,3017,0.77,0.9804,0.9801,0.9591,0.9695,0.0093,0.9982
+02_tfidf_logreg,RQ4_mixed_to_paraphrased,ai_gen_test_unseen_scenarios,400,0.77,0.98,0.9673,0.9952,0.981,0.0365,0.9981
