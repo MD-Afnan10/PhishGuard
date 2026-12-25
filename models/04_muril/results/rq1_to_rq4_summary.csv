@@ -1,0 +1,13 @@
+model,experiment,test_set,n,threshold,accuracy,precision,recall,f1,fpr,roc_auc
+04_muril,RQ1_human_to_ai,ai_gen_test_unseen_scenarios,400,0.39,0.785,0.7075,1.0,0.8287,0.4479,0.9567
+04_muril,RQ1_human_to_ai,ai_gen_all_1200,1200,0.39,0.8075,0.7348,0.9856,0.8419,0.3854,0.9412
+04_muril,RQ1_human_to_ai,human_test_in_domain,3017,0.39,0.9821,0.9485,0.999,0.9731,0.026,0.9957
+04_muril,RQ2_ai_to_human,human_test,3017,0.43,0.6516,0.4775,0.8045,0.5993,0.4216,0.7644
+04_muril,RQ2_ai_to_human,ai_gen_test_unseen_scenarios,400,0.43,0.9525,0.9749,0.9327,0.9533,0.026,0.9709
+04_muril,RQ3_mixed_to_unseen,mendeley_unseen_all,5310,0.13,0.9284,0.5903,0.6646,0.6252,0.0455,0.9436
+04_muril,RQ3_mixed_to_unseen,exais_unseen_fpr,2382,0.13,,,,,0.1377,
+04_muril,RQ3_mixed_to_unseen,ai_gen_test_unseen_scenarios,400,0.13,0.9825,0.9763,0.9904,0.9833,0.026,0.992
+04_muril,RQ4_mixed_to_paraphrased,ai_paraphrased_test,400,0.69,0.9325,0.8996,0.981,0.9385,0.1211,0.979
+04_muril,RQ4_mixed_to_paraphrased,rq4_original_human_paired,400,0.69,0.975,0.9717,0.981,0.9763,0.0316,0.9953
+04_muril,RQ4_mixed_to_paraphrased,human_test,3017,0.69,0.9828,0.9539,0.9949,0.9739,0.023,0.9968
+04_muril,RQ4_mixed_to_paraphrased,ai_gen_test_unseen_scenarios,400,0.69,0.9725,0.9668,0.9808,0.9737,0.0365,0.9946

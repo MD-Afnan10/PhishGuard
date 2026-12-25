@@ -1,0 +1,21 @@
+{
+  "threshold": 0.74,
+  "val_metrics": {
+    "n": 1704,
+    "threshold": 0.74,
+    "accuracy": 0.9888,
+    "precision": 0.9717,
+    "recall": 0.9868,
+    "f1": 0.9792,
+    "fpr": 0.0104,
+    "fnr": 0.0132,
+    "roc_auc": 0.9983,
+    "pr_auc": 0.9961,
+    "tp": 447,
+    "fp": 13,
+    "tn": 1238,
+    "fn": 6,
+    "best_epoch": 3,
+    "train_seconds": 1283.7
+  }
+}

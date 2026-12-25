@@ -1,0 +1,13 @@
+model,experiment,test_set,n,threshold,accuracy,precision,recall,f1,fpr,roc_auc
+03_xlm_roberta,RQ1_human_to_ai,ai_gen_test_unseen_scenarios,400,0.28,0.835,0.7591,1.0,0.8631,0.3438,0.9555
+03_xlm_roberta,RQ1_human_to_ai,ai_gen_all_1200,1200,0.28,0.8283,0.7593,0.9808,0.8559,0.3368,0.9402
+03_xlm_roberta,RQ1_human_to_ai,human_test_in_domain,3017,0.28,0.993,0.9838,0.9949,0.9893,0.0078,0.9997
+03_xlm_roberta,RQ2_ai_to_human,human_test,3017,0.24,0.7799,0.6127,0.871,0.7194,0.2637,0.8565
+03_xlm_roberta,RQ2_ai_to_human,ai_gen_test_unseen_scenarios,400,0.24,0.9675,0.9493,0.9904,0.9694,0.0573,0.9974
+03_xlm_roberta,RQ3_mixed_to_unseen,mendeley_unseen_all,5310,0.89,0.9618,0.7354,0.8973,0.8083,0.0319,0.986
+03_xlm_roberta,RQ3_mixed_to_unseen,exais_unseen_fpr,2382,0.89,,,,,0.1755,
+03_xlm_roberta,RQ3_mixed_to_unseen,ai_gen_test_unseen_scenarios,400,0.89,0.995,1.0,0.9904,0.9952,0.0,0.9999
+03_xlm_roberta,RQ4_mixed_to_paraphrased,ai_paraphrased_test,400,0.74,0.9475,0.9127,0.9952,0.9522,0.1053,0.9899
+03_xlm_roberta,RQ4_mixed_to_paraphrased,rq4_original_human_paired,400,0.74,0.9875,0.9904,0.9857,0.9881,0.0105,0.9982
+03_xlm_roberta,RQ4_mixed_to_paraphrased,human_test,3017,0.74,0.9907,0.9778,0.9939,0.9858,0.0108,0.9995
+03_xlm_roberta,RQ4_mixed_to_paraphrased,ai_gen_test_unseen_scenarios,400,0.74,0.9875,0.981,0.9952,0.9881,0.0208,0.9994
