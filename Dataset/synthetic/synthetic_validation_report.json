@@ -1,0 +1,67 @@
+{
+  "ai_generated": {
+    "rows": 1200,
+    "exact_dupes": 0,
+    "near_dupes_cos85_by_lang": {
+      "bn": 0,
+      "banglish": 0,
+      "code_mixed": 0,
+      "en": 0
+    },
+    "safety": {
+      "live_urls": 0,
+      "bare_domains": 0,
+      "emails": 0,
+      "real_brands": 15,
+      "bad_cues": 0
+    },
+    "label_counts": {
+      "1": 624,
+      "0": 576
+    },
+    "label_fine_counts": {
+      "ai_smish": 624,
+      "ai_legit_hard": 336,
+      "ai_legit_normal": 240
+    },
+    "language_counts": {
+      "bn": 300,
+      "banglish": 300,
+      "code_mixed": 300,
+      "en": 300
+    },
+    "ai_split_group_counts": {
+      "train_scenario": 800,
+      "heldout_scenario": 400
+    }
+  },
+  "ai_paraphrased": {
+    "rows": 400,
+    "missing_seeds": 0,
+    "extra_seeds": 0,
+    "identical_to_seed": 0,
+    "label_mismatches": 0,
+    "exact_dupes": 0,
+    "safety": {
+      "live_urls": 0,
+      "bare_domains": 0,
+      "emails": 0,
+      "real_brands": 4,
+      "bad_cues": 0
+    },
+    "label_counts": {
+      "1": 210,
+      "0": 190
+    },
+    "language_counts": {
+      "en": 175,
+      "bn": 75,
+      "banglish": 75,
+      "code_mixed": 75
+    },
+    "parent_source_counts": {
+      "bengali_sms_smishing": 300,
+      "mendeley_sms_phishing": 100
+    }
+  }
+}

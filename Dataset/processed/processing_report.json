@@ -1,0 +1,392 @@
+{
+  "random_seed": 42,
+  "anti_leakage_checks": {
+    "human_template_overlap_across_splits": 0,
+    "ai_scenario_overlap_across_splits": 0,
+    "rq4_seed_parents_in_train_or_val": 0,
+    "rq4_seed_parents_matched_in_human_test": 400,
+    "live_clickable_urls": 0
+  },
+  "rq_experiment_map": {
+    "RQ1_human_to_ai": {
+      "train": "human_train",
+      "val": "human_val",
+      "test": [
+        "ai_gen_test",
+        "ai_gen_train+val+test (all 1200 unseen AI)"
+      ]
+    },
+    "RQ2_ai_to_human": {
+      "train": "ai_gen_train",
+      "val": "ai_gen_val",
+      "test": [
+        "human_test"
+      ]
+    },
+    "RQ3_mixed_to_unseen_dataset": {
+      "train": "mixed_rq3_train (bengali_train + ai_gen_train)",
+      "val": "mixed_rq3_val (bengali_val + ai_gen_val)",
+      "test": [
+        "mendeley_unseen_all (100% unseen real smishing+ham dataset)",
+        "exais_unseen_fpr (100% unseen real benign/telco FPR stress-test)",
+        "ai_gen_test (4 unseen AI scenarios)"
+      ]
+    },
+    "RQ4_mixed_to_ai_paraphrased": {
+      "train": "mixed_all_train (human_train + ai_gen_train)",
+      "val": "mixed_all_val (human_val + ai_gen_val)",
+      "test": [
+        "ai_paraphrased_test (400 AI-paraphrased held-out messages)",
+        "rq4_original_human_paired (exact 400 original human parents for before/after comparison)"
+      ]
+    }
+  },
+  "splits": {
+    "human_train": {
+      "rows": 7634,
+      "labels": {
+        "0": 5781,
+        "1": 1853
+      },
+      "languages": {
+        "en": 4676,
+        "banglish": 1132,
+        "bn": 976,
+        "code_mixed": 850
+      },
+      "sources": {
+        "bengali_sms_smishing": 3957,
+        "mendeley_sms_phishing": 3677
+      },
+      "origins": {
+        "human": 7634
+      }
+    },
+    "human_val": {
+      "rows": 1504,
+      "labels": {
+        "0": 1155,
+        "1": 349
+      },
+      "languages": {
+        "en": 971,
+        "code_mixed": 193,
+        "banglish": 177,
+        "bn": 163
+      },
+      "sources": {
+        "mendeley_sms_phishing": 797,
+        "bengali_sms_smishing": 707
+      },
+      "origins": {
+        "human": 1504
+      }
+    },
+    "human_test": {
+      "rows": 3017,
+      "labels": {
+        "0": 2040,
+        "1": 977
+      },
+      "languages": {
+        "en": 1362,
+        "code_mixed": 607,
+        "bn": 582,
+        "banglish": 466
+      },
+      "sources": {
+        "bengali_sms_smishing": 2181,
+        "mendeley_sms_phishing": 836
+      },
+      "origins": {
+        "human": 3017
+      }
+    },
+    "bengali_train": {
+      "rows": 3957,
+      "labels": {
+        "0": 2398,
+        "1": 1559
+      },
+      "languages": {
+        "banglish": 1132,
+        "en": 999,
+        "bn": 976,
+        "code_mixed": 850
+      },
+      "sources": {
+        "bengali_sms_smishing": 3957
+      },
+      "origins": {
+        "human": 3957
+      }
+    },
+    "bengali_val": {
+      "rows": 707,
+      "labels": {
+        "0": 430,
+        "1": 277
+      },
+      "languages": {
+        "code_mixed": 193,
+        "banglish": 177,
+        "en": 174,
+        "bn": 163
+      },
+      "sources": {
+        "bengali_sms_smishing": 707
+      },
+      "origins": {
+        "human": 707
+      }
+    },
+    "bengali_test": {
+      "rows": 2181,
+      "labels": {
+        "0": 1315,
+        "1": 866
+      },
+      "languages": {
+        "code_mixed": 607,
+        "bn": 582,
+        "en": 526,
+        "banglish": 466
+      },
+      "sources": {
+        "bengali_sms_smishing": 2181
+      },
+      "origins": {
+        "human": 2181
+      }
+    },
+    "mendeley_unseen_all": {
+      "rows": 5310,
+      "labels": {
+        "0": 4833,
+        "1": 477
+      },
+      "languages": {
+        "en": 5310
+      },
+      "sources": {
+        "mendeley_sms_phishing": 5310
+      },
+      "origins": {
+        "human": 5310
+      }
+    },
+    "mendeley_commercial_spam_aside": {
+      "rows": 451,
+      "labels": {
+        "-1": 451
+      },
+      "languages": {
+        "en": 451
+      },
+      "sources": {
+        "mendeley_sms_phishing": 451
+      },
+      "origins": {
+        "human": 451
+      }
+    },
+    "exais_unseen_fpr": {
+      "rows": 3819,
+      "labels": {
+        "0": 2382,
+        "-1": 1437
+      },
+      "languages": {
+        "en": 3819
+      },
+      "sources": {
+        "exais_sms": 3819
+      },
+      "origins": {
+        "human": 3819
+      }
+    },
+    "ai_gen_train": {
+      "rows": 600,
+      "labels": {
+        "1": 312,
+        "0": 288
+      },
+      "languages": {
+        "bn": 150,
+        "banglish": 150,
+        "code_mixed": 150,
+        "en": 150
+      },
+      "sources": {
+        "synthetic_ai_gen_v1": 600
+      },
+      "origins": {
+        "ai_generated": 600
+      }
+    },
+    "ai_gen_val": {
+      "rows": 200,
+      "labels": {
+        "1": 104,
+        "0": 96
+      },
+      "languages": {
+        "bn": 50,
+        "banglish": 50,
+        "code_mixed": 50,
+        "en": 50
+      },
+      "sources": {
+        "synthetic_ai_gen_v1": 200
+      },
+      "origins": {
+        "ai_generated": 200
+      }
+    },
+    "ai_gen_test": {
+      "rows": 400,
+      "labels": {
+        "1": 208,
+        "0": 192
+      },
+      "languages": {
+        "bn": 100,
+        "banglish": 100,
+        "code_mixed": 100,
+        "en": 100
+      },
+      "sources": {
+        "synthetic_ai_gen_v1": 400
+      },
+      "origins": {
+        "ai_generated": 400
+      }
+    },
+    "ai_paraphrased_test": {
+      "rows": 400,
+      "labels": {
+        "1": 210,
+        "0": 190
+      },
+      "languages": {
+        "en": 175,
+        "bn": 75,
+        "banglish": 75,
+        "code_mixed": 75
+      },
+      "sources": {
+        "synthetic_ai_para_v1": 400
+      },
+      "origins": {
+        "ai_paraphrased": 400
+      }
+    },
+    "rq4_original_human_paired": {
+      "rows": 400,
+      "labels": {
+        "1": 210,
+        "0": 190
+      },
+      "languages": {
+        "en": 175,
+        "bn": 75,
+        "banglish": 75,
+        "code_mixed": 75
+      },
+      "sources": {
+        "bengali_sms_smishing": 300,
+        "mendeley_sms_phishing": 100
+      },
+      "origins": {
+        "human": 400
+      }
+    },
+    "mixed_all_train": {
+      "rows": 8234,
+      "labels": {
+        "0": 6069,
+        "1": 2165
+      },
+      "languages": {
+        "en": 4826,
+        "banglish": 1282,
+        "bn": 1126,
+        "code_mixed": 1000
+      },
+      "sources": {
+        "bengali_sms_smishing": 3957,
+        "mendeley_sms_phishing": 3677,
+        "synthetic_ai_gen_v1": 600
+      },
+      "origins": {
+        "human": 7634,
+        "ai_generated": 600
+      }
+    },
+    "mixed_all_val": {
+      "rows": 1704,
+      "labels": {
+        "0": 1251,
+        "1": 453
+      },
+      "languages": {
+        "en": 1021,
+        "code_mixed": 243,
+        "banglish": 227,
+        "bn": 213
+      },
+      "sources": {
+        "mendeley_sms_phishing": 797,
+        "bengali_sms_smishing": 707,
+        "synthetic_ai_gen_v1": 200
+      },
+      "origins": {
+        "human": 1504,
+        "ai_generated": 200
+      }
+    },
+    "mixed_rq3_train": {
+      "rows": 4557,
+      "labels": {
+        "0": 2686,
+        "1": 1871
+      },
+      "languages": {
+        "banglish": 1282,
+        "en": 1149,
+        "bn": 1126,
+        "code_mixed": 1000
+      },
+      "sources": {
+        "bengali_sms_smishing": 3957,
+        "synthetic_ai_gen_v1": 600
+      },
+      "origins": {
+        "human": 3957,
+        "ai_generated": 600
+      }
+    },
+    "mixed_rq3_val": {
+      "rows": 907,
+      "labels": {
+        "0": 526,
+        "1": 381
+      },
+      "languages": {
+        "code_mixed": 243,
+        "banglish": 227,
+        "en": 224,
+        "bn": 213
+      },
+      "sources": {
+        "bengali_sms_smishing": 707,
+        "synthetic_ai_gen_v1": 200
+      },
+      "origins": {
+        "human": 707,
+        "ai_generated": 200
+      }
+    }
+  }
+}
