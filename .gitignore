@@ -12,6 +12,7 @@ env/
 # OS files
 .DS_Store
 Thumbs.db
+*.lnk
 
 # Large pretrained weights & trained binary artifacts (>100 MB exceeds GitHub limit)
 models/_pretrained_cache/
