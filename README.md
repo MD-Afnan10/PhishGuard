@@ -37,10 +37,24 @@ PhishGuard/
 └── .gitignore
 ```
 
-## Setup & Run the Prototype UI
+## Teammate / Fresh Clone Quickstart
+
+After `git clone` or `git pull`, you **already have** the safe PII-redacted, URL-defanged RQ1–RQ4 splits (`Dataset/processed/*.parquet`), the controlled synthetic benchmark (`Dataset/synthetic/`), all evaluation results (`results/`), and the final report (`docs/PhishGuard_Project_Report.pdf`).
 
 ```bash
+# 1. Install dependencies
 pip install -r requirements.txt
+
+# 2. (Optional) Only needed if you want to re-download raw third-party datasets into Dataset/raw/
+python src/data/download_datasets.py
+
+# 3. Cache pretrained weights & train local checkpoints (needed once on a new machine for the UI)
+python src/common/download_pretrained.py
+python models/02_tfidf_logreg/train_eval_rq1_to_rq4.py
+python -u models/03_xlm_roberta/train_eval_rq1_to_rq4.py
+python -u models/04_muril/train_eval_rq1_to_rq4.py
+
+# 4. Launch the interactive prototype (or double-click start_phishguard.bat on Windows)
 python app/server.py
 ```
 
@@ -49,12 +63,15 @@ Then open **http://127.0.0.1:8000** in your browser.
 - **Message Analyzer tab:** Paste any Bangla, Banglish, Code-Mixed, or English SMS (or click a demo chip), select any of the 4 models (default: **XLM-RoBERTa**), or click **Compare All 4 Models** for side-by-side verdicts, risk scores, defanged preview with highlighted suspicious cues, and plain-language explanations.
 - **RQ1–RQ4 Benchmarks & Charts tab:** Inspect all 4 high-resolution report figures and the full 45-row RQ1–RQ4 evaluation table.
 
-> **Note on large model weights:** Multi-GB binary weights (`*.safetensors`, `*.joblib`, `models/_pretrained_cache/`) are excluded from Git via `.gitignore`. Run the training commands below to regenerate local checkpoints after a fresh clone.
+> **Why `Dataset/raw/` and binary model weights are gitignored:** Raw third-party SMS files contain original unredacted URLs/phone numbers, and `.safetensors` checkpoints exceed GitHub's 100 MB per-file limit. Both regenerate deterministically with the two download scripts above, while `Dataset/synthetic/` and the PII-redacted `Dataset/processed/*.parquet` splits stay tracked so every teammate shares the exact same leak-free splits.
 
 ## Reproducing the Full Pipeline
 
 ```bash
-# 1. Build unified, PII-scrubbed, URL-defanged, template-grouped splits
+# 0. Download raw public datasets into Dataset/raw/
+python src/data/download_datasets.py
+
+# 1. Rebuild unified, PII-scrubbed, URL-defanged, template-grouped splits
 python src/data/build_processed_datasets.py
 
 # 2. Evaluate / Train all 4 models in separate folders
@@ -63,9 +80,10 @@ python models/02_tfidf_logreg/train_eval_rq1_to_rq4.py
 python -u models/03_xlm_roberta/train_eval_rq1_to_rq4.py
 python -u models/04_muril/train_eval_rq1_to_rq4.py
 
-# 3. Compile unified tables and 300-DPI report charts
+# 3. Compile unified tables, 300-DPI charts, and final PDF report
 python src/evaluation/compare_all_models.py
 python src/evaluation/generate_figures.py
+python src/evaluation/build_report_pdf.py
 ```
 
 ## Ethics & Privacy Note

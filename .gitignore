@@ -25,7 +25,7 @@ models/*/artifacts/*/tokenizer.json
 models/*/artifacts/*/sentencepiece.bpe.model
 models/*/artifacts/*/vocab.txt
 
-# Redundant archives & duplicate processed CSVs (parquet splits are tracked and CSVs regenerate via build_processed_datasets.py)
-Dataset/raw/**/*.zip
+# Raw third-party datasets (fetch via `python src/data/download_datasets.py`) & redundant processed CSVs
+Dataset/raw/
 Dataset/processed/*.csv
 Dataset/synthetic/_staging/
